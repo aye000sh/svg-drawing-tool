@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SVG Drawing Tool</title>
+<style>
+body{font-family:Arial;background:#f4f6fb;display:flex;justify-content:center;
+    align-items:center;height:100vh;margin:0}
+.box{background:#fff;padding:30px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,0.1);width:600px}
+.top{display:flex;gap:15px;margin-bottom:15px}
+button{background:#2f6bff;color:#fff;border:none;padding:12px 24px;border-radius:10px;font-size:18px;cursor:pointer}
+svg{width:100%;height:350px;border:2px dashed #d3d9e6;border-radius:15px;cursor:pointer}
+.count{text-align:center;margin-top:15px;font-size:20px}
+</style>
+</head>
+<body>
+<div class="box">
+<div class="top">
+<button id="undo">Undo</button>
+</div>
+<svg id="canvas"></svg>
+<div class="count">Circles drawn: <span id="num">0</span></div>
+</div>
+<script>
+let svg=document.getElementById("canvas")
+let undo=document.getElementById("undo")
+let num=document.getElementById("num")
+let circles=[]
+svg.onclick=e=>{
+let r=svg.getBoundingClientRect()
+let c=document.createElementNS("http://www.w3.org/2000/svg","circle")
+c.setAttribute("cx",e.clientX-r.left)
+c.setAttribute("cy",e.clientY-r.top)
+c.setAttribute("r",8)
+c.setAttribute("fill","#2f6bff")
+svg.appendChild(c)
+circles.push(c)
+num.innerText=circles.length
+}
+undo.onclick=()=>{
+let c=circles.pop()
+if(c)svg.removeChild(c)
+num.innerText=circles.length
+}
+</script>
+</body>
+</html>
